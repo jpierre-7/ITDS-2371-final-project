@@ -7,7 +7,7 @@ ITDS 2371 Data Visualization, Fall 2026. Proposal: `docs/proposal.pdf`.
 
 | Path | What goes there |
 |------|-----------------|
-| `data/` | Raw Kaggle CSV (swaptr/layoffs-2022), optional FRED rate series |
+| `data/` | `layoffs.csv`: raw Kaggle CSV (swaptr/layoffs-2022), downloaded 2026-12-02, unfiltered. Optional FRED rate series |
 | `report/` | `PierreJohn_Project.pbix` |
 | `dax/measures.md` | DAX measures and calculated columns, copied out of the .pbix for review |
 | `slides/` | PowerPoint deck |
