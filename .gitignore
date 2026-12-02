@@ -1,0 +1,5 @@
+# Office lock files (open .pptx / .xlsx)
+~$*
+# Power BI Project (.pbip) local cache, if you ever save as .pbip
+.pbi/cache.abf
+.pbi/localSettings.json
