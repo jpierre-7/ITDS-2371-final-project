@@ -135,3 +135,13 @@ DIVIDE (
 )
 ```
 For the monthly line chart (x-axis `Date[Year Month]`). Mar and Apr 2020 come out low, because the data starts in Mar 2020.
+
+```dax
+Peak or Last Label =
+VAR m = [Total Employees Laid Off]
+VAR peak = MAXX ( ALLSELECTED ( 'Date'[Year Month] ), [Total Employees Laid Off] )
+VAR lastMonth = FORMAT ( CALCULATE ( MAX ( Layoffs[date] ), ALLSELECTED ( 'Date' ) ), "YYYY-MM" )
+RETURN IF ( m = peak || SELECTEDVALUE ( 'Date'[Year Month] ) = lastMonth, m )
+```
+Labels only the peak month and the last month with data. Add it to the monthly line chart as a second Y series, stroke width 0, markers and data labels on for that series only.
+Expected with no filters: 2023-01 (89,684) and 2025-12 (1,552).

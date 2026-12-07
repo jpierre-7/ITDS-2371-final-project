@@ -116,7 +116,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Q1 2023 alone saw 167,674 layoffs'"
+                  "Value": "'Q1 2023 alone saw 167,768 layoffs'"
                 }
               }
             },
@@ -136,7 +136,7 @@
             "altText": {
               "expr": {
                 "Literal": {
-                  "Value": "'The first quarter of 2023 had 167,674 people laid off, the most of any quarter.'"
+                  "Value": "'The first quarter of 2023 had 167,768 people laid off, the most of any quarter.'"
                 }
               }
             }
