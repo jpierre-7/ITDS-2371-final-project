@@ -210,7 +210,7 @@ table Layoffs
 				// then change FilePath to where data/layoffs.csv sits on your machine.
 				//
 				// Expected result (check in the status bar / a card visual):
-				//   4,258 rows | Total laid off 800,857 | 2,849 distinct companies (Power BI ignores letter case) | 339 shutdowns | 2,782 rows with a count
+				//   4,256 rows | Total laid off 800,857 | 2,849 distinct companies (Power BI ignores letter case) | 339 shutdowns | 2,782 rows with a count
 				let
 				    FilePath = "C:\Users\<you>\ITDS-2371-final-project\data\layoffs.csv",
 				
@@ -256,7 +256,14 @@ table Layoffs
 				    },
 				    NoNearDupes = Table.SelectRows(Deduped, each not List.Contains(NearDupes, {[company], [date]})),
 				
-				    Countries = Table.ReplaceValue(NoNearDupes, "UAE", "United Arab Emirates", Replacer.ReplaceValue, {"country"}),
+				    // Same company and day reported twice, one copy with no count (checked against the news sources). Drop that copy.
+				    SameDayDupes = {
+				        {"Xendit", #date(2024, 1, 22)},
+				        {"Bybit", #date(2022, 6, 20)}
+				    },
+				    NoSameDayDupes = Table.SelectRows(NoNearDupes, each not ([total_laid_off] = null and List.Contains(SameDayDupes, {[company], [date]}))),
+				
+				    Countries = Table.ReplaceValue(NoSameDayDupes, "UAE", "United Arab Emirates", Replacer.ReplaceValue, {"country"}),
 				
 				    // "Bengaluru, Non-U.S." -> "Bengaluru"; also keeps the first city if several are listed
 				    City = Table.AddColumn(Countries, "city", each

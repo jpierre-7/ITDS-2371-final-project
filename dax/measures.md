@@ -83,12 +83,12 @@ Home → New measure, once per block. Store them on `Layoffs`.
 ```dax
 Total Employees Laid Off = SUM ( Layoffs[total_laid_off] )
 ```
-Expected: 800,857. This is a minimum: 1,476 events have no count.
+Expected: 800,857. This is a minimum: 1,474 events have no count.
 
 ```dax
 Layoff Events = COUNTROWS ( Layoffs )
 ```
-Expected: 4,258
+Expected: 4,256
 
 ```dax
 Companies Affected = DISTINCTCOUNT ( Layoffs[company] )
@@ -113,7 +113,7 @@ Expected: 339
 ```dax
 % Events With Count = DIVIDE ( CALCULATE ( COUNTROWS ( Layoffs ), Layoffs[count_reported] = TRUE () ), [Layoff Events] )
 ```
-Expected: 65.3% (2,782 of 4,258). Shows how complete the data is.
+Expected: 65.4% (2,782 of 4,256). Shows how complete the data is.
 
 ```dax
 Laid Off Prior Year = CALCULATE ( [Total Employees Laid Off], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
