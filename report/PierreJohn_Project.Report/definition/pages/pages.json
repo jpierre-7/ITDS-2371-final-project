@@ -1,7 +1,11 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
   "pageOrder": [
-    "6fd6ee028ee93573cf55"
+    "6fd6ee028ee93573cf55",
+    "e267deb6833bf90c0115",
+    "1448eae357f91d548cea",
+    "39ed0c74b61231c0b759",
+    "ceba253d7123fbcb3b8e"
   ],
   "activePageName": "6fd6ee028ee93573cf55"
 }

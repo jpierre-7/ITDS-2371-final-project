@@ -65,6 +65,8 @@ Shutdown Flag = Layoffs[percentage_laid_off] = 1
 
 `count_reported` already exists. It comes from Power Query.
 
+For the histogram: right-click `percentage_laid_off` → New group → Bin, bin size 0.1. Desktop creates `percentage_laid_off (bins)` (0%, 10%, ... 100%; shutdowns land in the 100% bin).
+
 Expected Total Employees Laid Off by group:
 
 | Region | Laid off | | Size Band | Laid off | | Year | Laid off |

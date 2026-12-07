@@ -91,6 +91,8 @@ table Layoffs
 
 		annotation SummarizationSetBy = User
 
+		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"Layoffs","TableItemName":"percentage_laid_off (bins)","ObjectType":4},"LinkType":"UsedInGroup"}]
+
 	column industry
 		dataType: string
 		lineageTag: 382ca0c7-8813-48f5-843e-75eb205369bb
@@ -127,8 +129,8 @@ table Layoffs
 
 	column country
 		dataType: string
-		dataCategory: Country
 		lineageTag: e43ae930-bca4-47e1-8f85-48b68e247ce3
+		dataCategory: Country
 		summarizeBy: none
 		sourceColumn: country
 
@@ -136,8 +138,8 @@ table Layoffs
 
 	column city
 		dataType: string
-		dataCategory: City
 		lineageTag: 5b1c5f2b-37d9-450d-af5f-4f281df2975c
+		dataCategory: City
 		summarizeBy: none
 		sourceColumn: city
 
@@ -145,8 +147,8 @@ table Layoffs
 
 	column map_location
 		dataType: string
-		dataCategory: Place
 		lineageTag: 32b70d29-7bb7-4d48-9cf3-f94c2857998d
+		dataCategory: Place
 		summarizeBy: none
 		sourceColumn: map_location
 
@@ -201,6 +203,49 @@ table Layoffs
 		summarizeBy: none
 
 		annotation SummarizationSetBy = Automatic
+
+	column 'percentage_laid_off (bins)' =
+			IF(
+				ISBLANK('Layoffs'[percentage_laid_off]),
+				BLANK(),
+				IF(
+					'Layoffs'[percentage_laid_off] >= 0,
+					ROUNDDOWN('Layoffs'[percentage_laid_off] / 0.1, 0) * 0.1,
+					ROUNDUP('Layoffs'[percentage_laid_off] / 0.1, 0) * 0.1
+				)
+			)
+		formatString: 0%
+		lineageTag: 8a8a3b4b-ab68-412b-8b14-fdb5b31b3ac7
+		summarizeBy: none
+
+		extendedProperty GroupingMetadata =
+				{
+				  "version": 0,
+				  "groupedColumns": [
+				    {
+				      "Column": {
+				        "Expression": {
+				          "SourceRef": {
+				            "Entity": "Layoffs"
+				          }
+				        },
+				        "Property": "percentage_laid_off"
+				      }
+				    }
+				  ],
+				  "binningMetadata": {
+				    "binSize": {
+				      "value": 0.1,
+				      "unit": 0
+				    }
+				  }
+				}
+
+		annotation GroupingDesignState = {"Version":0,"Sources":[{"Name":"l","Entity":"Layoffs"}],"GroupedColumns":[{"Column":{"Expression":{"SourceRef":{"Source":"l"}},"Property":"percentage_laid_off"}}],"BinItem":{"Expression":{"Floor":{"Expression":{"Column":{"Expression":{"SourceRef":{"Source":"l"}},"Property":"percentage_laid_off"}},"Size":0.1}}}}
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isCustom":true}
 
 	partition Layoffs = m
 		mode: import
