@@ -4,7 +4,7 @@ Solo Power BI final project for ITDS 2371. Full plan: `docs/proposal.pdf`. Folde
 
 - Tool: Power BI Desktop (Power Query + DAX), published to Power BI Service. No app code.
 - Data: Kaggle "Layoffs Dataset" by swaptr (Layoffs.fyi), one row per layoff event, filtered to Mar 2020 to Dec 2025.
-- Deliverables: `report/PierreJohn_Project.pbix`, a Power BI Service report + dashboard shared with the class, PowerPoint slides.
+- Deliverables: `report/PierreJohn_Project.pbip` (Canvas takes the report folder zipped; due 12/12 11:59 PM), a Power BI Service report + dashboard shared with the class under the user's HCC account, PowerPoint slides.
 - Report pages: Executive Summary (KPI cards + slicers), Where, When, Who, How Severe.
 - Required visuals: bar, point map, line, column, doughnut, decomposition tree, heat map (matrix), plus pie, histogram, scatter.
 
@@ -21,4 +21,6 @@ Solo Power BI final project for ITDS 2371. Full plan: `docs/proposal.pdf`. Folde
 
 ## Working rules
 
-- The .pbix is binary: Claude cannot read or edit it. Help goes into M/DAX snippets the user pastes in, and `dax/measures.md`.
+- The user is on Linux; Power BI Desktop runs on a Windows helper's PC. Claude edits the project as text: model in `report/PierreJohn_Project.SemanticModel/definition/*.tmdl`, report pages in `report/PierreJohn_Project.Report/definition/` (PBIR). Desktop must be closed on the Windows side while files change, then reopened.
+- Keep `powerquery/Layoffs.pq` and `dax/measures.md` in sync with the TMDL when either changes.
+- Companies Affected is 2,849, not 2,856: Power BI ignores letter case, so 7 companies spelled two ways count once.

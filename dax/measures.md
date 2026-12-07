@@ -93,7 +93,7 @@ Expected: 4,258
 ```dax
 Companies Affected = DISTINCTCOUNT ( Layoffs[company] )
 ```
-Expected: 2,856
+Expected: 2,849. Power BI compares text ignoring letter case, so 7 companies spelled two ways in the CSV (7Shifts/7shifts, UiPath/UIPath and others) count once.
 
 ```dax
 Average % Laid Off = AVERAGE ( Layoffs[percentage_laid_off] )

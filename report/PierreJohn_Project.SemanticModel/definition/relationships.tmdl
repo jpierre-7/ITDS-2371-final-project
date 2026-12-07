@@ -1,0 +1,4 @@
+relationship c847491c-9118-66e5-453c-333a5da0e89e
+	fromColumn: Layoffs.date
+	toColumn: Date.Date
+

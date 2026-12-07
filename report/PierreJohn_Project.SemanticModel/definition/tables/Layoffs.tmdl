@@ -1,0 +1,282 @@
+table Layoffs
+	lineageTag: 062c11ec-5530-4d6c-afb2-50cf8b832a32
+
+	measure 'Total Employees Laid Off' = SUM ( Layoffs[total_laid_off] )
+		formatString: #,0
+		lineageTag: 0768da39-ca0a-4830-b2f8-357d2bc2a8da
+
+	measure 'Layoff Events' = COUNTROWS ( Layoffs )
+		formatString: #,0
+		lineageTag: fc9b7373-e31c-4ec0-95fa-0bc4a8cca7b7
+
+	measure 'Companies Affected' = DISTINCTCOUNT ( Layoffs[company] )
+		formatString: #,0
+		lineageTag: 64150b6f-45b2-4369-bd3b-75cc870cdd0d
+
+	measure 'Average % Laid Off' = AVERAGE ( Layoffs[percentage_laid_off] )
+		formatString: 0.0%
+		lineageTag: b10f584b-f79b-431b-b0f2-13d973f59419
+
+	measure 'Median % Laid Off' = MEDIAN ( Layoffs[percentage_laid_off] )
+		formatString: 0.0%
+		lineageTag: 7429cf11-ed18-4b3d-95c8-f9bcac2980f2
+
+	measure Shutdowns = CALCULATE ( COUNTROWS ( Layoffs ), Layoffs[Shutdown Flag] = TRUE () )
+		formatString: #,0
+		lineageTag: 991796d0-7be7-409a-8aed-d8b533f62c91
+
+	measure '% Events With Count' = DIVIDE ( CALCULATE ( COUNTROWS ( Layoffs ), Layoffs[count_reported] = TRUE () ), [Layoff Events] )
+		formatString: 0.0%
+		lineageTag: ac24f970-4561-4f89-82e1-462326ce7871
+
+	measure 'Laid Off Prior Year' = CALCULATE ( [Total Employees Laid Off], SAMEPERIODLASTYEAR ( 'Date'[Date] ) )
+		formatString: #,0
+		lineageTag: 6c5fade9-0967-40dc-b4f7-0e4114c6d82e
+
+	measure 'YoY Change %' = DIVIDE ( [Total Employees Laid Off] - [Laid Off Prior Year], [Laid Off Prior Year] )
+		formatString: +0.0%;-0.0%;0.0%
+		lineageTag: 1fa916b9-43ae-4399-b4bb-adecd713d4ce
+
+	measure 'Rolling 3-Month Avg Laid Off' =
+			
+			DIVIDE (
+			    CALCULATE ( [Total Employees Laid Off], DATESINPERIOD ( 'Date'[Date], MAX ( 'Date'[Date] ), -3, MONTH ) ),
+			    3
+			)
+		formatString: #,0
+		lineageTag: cb570a3d-2b1c-48aa-8c77-2eae5aa505d4
+
+	column company
+		dataType: string
+		lineageTag: 91a4e1de-c8cc-4212-99e3-20601362ca93
+		summarizeBy: none
+		sourceColumn: company
+
+		annotation SummarizationSetBy = Automatic
+
+	column location
+		dataType: string
+		lineageTag: f1833957-6283-484b-810b-c004dfa030c4
+		summarizeBy: none
+		sourceColumn: location
+
+		annotation SummarizationSetBy = Automatic
+
+	column total_laid_off
+		dataType: int64
+		formatString: 0
+		lineageTag: e8b60226-a6b5-4e5f-adb7-4e69f069fc48
+		summarizeBy: sum
+		sourceColumn: total_laid_off
+
+		annotation SummarizationSetBy = Automatic
+
+	column date
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 20238313-7428-4429-ad20-27cf9b8e7eca
+		summarizeBy: none
+		sourceColumn: date
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column percentage_laid_off
+		dataType: double
+		formatString: 0%
+		lineageTag: b0b871b6-cd6e-4508-b7ec-f95b11c86014
+		summarizeBy: none
+		sourceColumn: percentage_laid_off
+
+		annotation SummarizationSetBy = User
+
+	column industry
+		dataType: string
+		lineageTag: 382ca0c7-8813-48f5-843e-75eb205369bb
+		summarizeBy: none
+		sourceColumn: industry
+
+		annotation SummarizationSetBy = Automatic
+
+	column source
+		dataType: string
+		lineageTag: ce9e6698-6add-4231-9496-aa4e2dbdec7d
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = Automatic
+
+	column stage
+		dataType: string
+		lineageTag: 76cdfb02-858f-4b4f-b536-01130169b649
+		summarizeBy: none
+		sourceColumn: stage
+
+		annotation SummarizationSetBy = Automatic
+
+	column funds_raised
+		dataType: double
+		lineageTag: 62b2889c-b39d-49c5-aba7-bb123bb640bc
+		summarizeBy: max
+		sourceColumn: funds_raised
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column country
+		dataType: string
+		dataCategory: Country
+		lineageTag: e43ae930-bca4-47e1-8f85-48b68e247ce3
+		summarizeBy: none
+		sourceColumn: country
+
+		annotation SummarizationSetBy = Automatic
+
+	column city
+		dataType: string
+		dataCategory: City
+		lineageTag: 5b1c5f2b-37d9-450d-af5f-4f281df2975c
+		summarizeBy: none
+		sourceColumn: city
+
+		annotation SummarizationSetBy = Automatic
+
+	column map_location
+		dataType: string
+		dataCategory: Place
+		lineageTag: 32b70d29-7bb7-4d48-9cf3-f94c2857998d
+		summarizeBy: none
+		sourceColumn: map_location
+
+		annotation SummarizationSetBy = Automatic
+
+	column count_reported
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 0b7af233-834f-4150-89bd-0e7909346d5a
+		summarizeBy: none
+		sourceColumn: count_reported
+
+		annotation SummarizationSetBy = Automatic
+
+	column Region =
+			
+			SWITCH (
+			    TRUE (),
+			    Layoffs[country] IN { "United States", "Canada" }, "North America",
+			    Layoffs[country] IN { "Mexico", "Brazil", "Chile", "Argentina", "Colombia", "Uruguay", "Peru", "Cayman Islands" }, "Latin America",
+			    Layoffs[country] IN { "United Kingdom", "Germany", "Sweden", "Netherlands", "France", "Ireland", "Estonia", "Norway",
+			        "Switzerland", "Spain", "Austria", "Denmark", "Poland", "Finland", "Portugal", "Czech Republic", "Luxembourg",
+			        "Cyprus", "Lithuania", "Romania", "Belgium", "Malta", "Ukraine", "Italy", "Greece", "Hungary", "Russia", "Bulgaria" }, "Europe",
+			    -- Middle East counts as Asia: the proposal has no separate region for it
+			    Layoffs[country] IN { "India", "Israel", "Singapore", "Indonesia", "China", "Japan", "United Arab Emirates", "Hong Kong",
+			        "Pakistan", "Malaysia", "South Korea", "Vietnam", "Turkey", "Saudi Arabia", "Philippines", "Thailand", "Bahrain", "Myanmar" }, "Asia",
+			    "Other"  -- Africa, Australia, New Zealand, Unknown
+			)
+		lineageTag: a70c70db-8c11-44d3-8693-6c689fc932f7
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Company Size Band' =
+			
+			SWITCH (
+			    TRUE (),
+			    Layoffs[stage] IN { "Seed", "Series A", "Series B" }, "Startup",
+			    Layoffs[stage] = "Private Equity" || LEFT ( Layoffs[stage], 6 ) = "Series", "Growth",
+			    Layoffs[stage] = "Post-IPO", "Public",
+			    Layoffs[stage] IN { "Acquired", "Subsidiary" }, "Acquired",
+			    "Unknown"
+			)
+		lineageTag: 1cb7e1a7-1e7f-4d3f-8345-71bdc6236f06
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Shutdown Flag' = Layoffs[percentage_laid_off] = 1
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 64da461a-13af-4ee4-92c6-f7e17e05194c
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Layoffs = m
+		mode: import
+		source =
+				// Layoffs: cleaned fact table, one row per layoff event.
+				// Use: Home > New Source > Blank Query, rename it "Layoffs", open Advanced Editor, paste all of this,
+				// then change FilePath to where data/layoffs.csv sits on your machine.
+				//
+				// Expected result (check in the status bar / a card visual):
+				//   4,258 rows | Total laid off 800,857 | 2,849 distinct companies (Power BI ignores letter case) | 339 shutdowns | 2,782 rows with a count
+				let
+				    FilePath = "C:\Users\<you>\ITDS-2371-final-project\data\layoffs.csv",
+				
+				    Source = Csv.Document(File.Contents(FilePath), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    DropUnused = Table.RemoveColumns(Headers, {"date_added"}),
+				
+				    // "Wayfair " and "Wayfair" must be one company
+				    Trimmed = Table.TransformColumns(DropUnused, {
+				        {"company", Text.Trim}, {"location", Text.Trim}, {"industry", Text.Trim},
+				        {"stage", Text.Trim}, {"country", Text.Trim}
+				    }),
+				
+				    // Blank cells become null, never 0, so sums and averages are not understated
+				    BlanksToNull = Table.ReplaceValue(Trimmed, "", null, Replacer.ReplaceValue, Table.ColumnNames(Trimmed)),
+				
+				    // en-US: the CSV dates are M/D/YYYY
+				    Typed = Table.TransformColumnTypes(BlanksToNull, {
+				        {"company", type text}, {"location", type text}, {"industry", type text},
+				        {"stage", type text}, {"country", type text}, {"source", type text},
+				        {"date", type date},
+				        {"total_laid_off", Int64.Type},
+				        {"percentage_laid_off", type number},
+				        {"funds_raised", type number}
+				    }, "en-US"),
+				
+				    // percentage_laid_off must be 0 to 1; anything else becomes blank (none today)
+				    ValidPct = Table.TransformColumns(Typed, {
+				        {"percentage_laid_off", each if _ <> null and (_ < 0 or _ > 1) then null else _, type number}
+				    }),
+				
+				    InRange = Table.SelectRows(ValidPct, each [date] >= #date(2020, 3, 1) and [date] <= #date(2025, 12, 31)),
+				
+				    // Exact duplicates: same company, date and count
+				    Deduped = Table.Distinct(InRange, {"company", "date", "total_laid_off"}),
+				
+				    // Near duplicates: same company and count, reported again 1 to 10 days later. Keep the first report.
+				    NearDupes = {
+				        {"Redesign Health", #date(2024, 2, 23)},
+				        {"Navan", #date(2023, 12, 6)},
+				        {"Kenko Health", #date(2023, 8, 30)},
+				        {"Pear Therapeutics", #date(2022, 11, 16)}
+				    },
+				    NoNearDupes = Table.SelectRows(Deduped, each not List.Contains(NearDupes, {[company], [date]})),
+				
+				    Countries = Table.ReplaceValue(NoNearDupes, "UAE", "United Arab Emirates", Replacer.ReplaceValue, {"country"}),
+				
+				    // "Bengaluru, Non-U.S." -> "Bengaluru"; also keeps the first city if several are listed
+				    City = Table.AddColumn(Countries, "city", each
+				        let c = if [location] = null then null else Text.Trim(List.First(Text.Split([location], ",")))
+				        in  if c = "SF Bay Area" then "San Francisco"
+				            else if c = "Tampa Bay" then "Tampa"
+				            else c,
+				        type text),
+				
+				    // "Portland, United States" geocodes better than "Portland" alone. Set Data Category = Place.
+				    MapLocation = Table.AddColumn(City, "map_location", each Text.Combine({[city], [country]}, ", "), type text),
+				
+				    // Keep missing categories visible in visuals
+				    Unknowns = Table.ReplaceValue(MapLocation, null, "Unknown", Replacer.ReplaceValue, {"industry", "stage", "country"}),
+				
+				    CountReported = Table.AddColumn(Unknowns, "count_reported", each [total_laid_off] <> null, type logical)
+				in
+				    CountReported
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

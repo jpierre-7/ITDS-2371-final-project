@@ -3,7 +3,7 @@
 // then change FilePath to where data/layoffs.csv sits on your machine.
 //
 // Expected result (check in the status bar / a card visual):
-//   4,258 rows | Total laid off 800,857 | 2,856 distinct companies | 339 shutdowns | 2,782 rows with a count
+//   4,258 rows | Total laid off 800,857 | 2,849 distinct companies (Power BI ignores letter case) | 339 shutdowns | 2,782 rows with a count
 let
     FilePath = "C:\Users\<you>\ITDS-2371-final-project\data\layoffs.csv",
 
