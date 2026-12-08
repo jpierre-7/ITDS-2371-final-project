@@ -74,7 +74,8 @@
                 }
               },
               "queryRef": "Layoffs.Peak or Last Label",
-              "nativeQueryRef": "Peak or Last Label"
+              "nativeQueryRef": "Peak or Last Label",
+              "displayName": "Peak / latest month"
             }
           ]
         }
