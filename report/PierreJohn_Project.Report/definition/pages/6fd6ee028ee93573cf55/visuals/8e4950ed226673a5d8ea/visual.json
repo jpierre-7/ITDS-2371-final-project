@@ -61,6 +61,20 @@
               },
               "queryRef": "Layoffs.Rolling 3-Month Avg Laid Off",
               "nativeQueryRef": "Rolling 3-Month Avg Laid Off"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Layoffs"
+                    }
+                  },
+                  "Property": "Peak or Last Label"
+                }
+              },
+              "queryRef": "Layoffs.Peak or Last Label",
+              "nativeQueryRef": "Peak or Last Label"
             }
           ]
         }
@@ -83,7 +97,6 @@
         ]
       }
     },
-    "drillFilterOtherVisuals": true,
     "objects": {
       "dataPoint": [
         {
@@ -137,6 +150,27 @@
           "selector": {
             "metadata": "Layoffs.Rolling 3-Month Avg Laid Off"
           }
+        },
+        {
+          "properties": {
+            "strokeWidth": {
+              "expr": {
+                "Literal": {
+                  "Value": "0D"
+                }
+              }
+            },
+            "showMarker": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Layoffs.Peak or Last Label"
+          }
         }
       ],
       "valueAxis": [
@@ -153,6 +187,68 @@
                 }
               }
             }
+          }
+        }
+      ],
+      "labels": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        },
+        {
+          "properties": {
+            "showSeries": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Layoffs.Total Employees Laid Off"
+          }
+        },
+        {
+          "properties": {
+            "showSeries": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Layoffs.Rolling 3-Month Avg Laid Off"
+          }
+        },
+        {
+          "properties": {
+            "labelDisplayUnits": {
+              "expr": {
+                "Literal": {
+                  "Value": "1D"
+                }
+              }
+            },
+            "labelPosition": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Above'"
+                }
+              }
+            }
+          },
+          "selector": {
+            "metadata": "Layoffs.Peak or Last Label"
           }
         }
       ]
@@ -211,6 +307,7 @@
           }
         }
       ]
-    }
+    },
+    "drillFilterOtherVisuals": true
   }
 }

@@ -36,10 +36,12 @@ let
     }),
 
     // Two rows carry a later report's date. The source article and date_added give the real one.
-    Redated = Table.ReplaceValue(ValidPct, each [date], each
-        if [company] = "Nomad Health" and [date] = #date(2023, 10, 20) and [total_laid_off] = 119 then #date(2023, 2, 9)
-        else if [company] = "Cart.com" and [date] = #date(2023, 1, 10) and [total_laid_off] = 25 then #date(2023, 11, 16)
-        else [date], Replacer.ReplaceValue, {"date"}),
+    Redated = Table.TransformColumnTypes(
+        Table.ReplaceValue(ValidPct, each [date], each
+            if [company] = "Nomad Health" and [date] = #date(2023, 10, 20) and [total_laid_off] = 119 then #date(2023, 2, 9)
+            else if [company] = "Cart.com" and [date] = #date(2023, 1, 10) and [total_laid_off] = 25 then #date(2023, 11, 16)
+            else [date], Replacer.ReplaceValue, {"date"}),
+        {{"date", type date}}),
 
     InRange = Table.SelectRows(Redated, each [date] >= #date(2020, 3, 1) and [date] <= #date(2025, 12, 31)),
 
