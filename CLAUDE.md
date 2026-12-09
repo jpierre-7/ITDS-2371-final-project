@@ -4,7 +4,7 @@ Solo Power BI final project for ITDS 2371. Full plan: `docs/proposal.pdf`. Folde
 
 - Tool: Power BI Desktop (Power Query + DAX), published to Power BI Service. No app code.
 - Data: Kaggle "Layoffs Dataset" by swaptr (Layoffs.fyi), one row per layoff event, filtered to Mar 2020 to Dec 2025.
-- Deliverables: `report/PierreJohn_Project.pbip` (Canvas takes the report folder zipped; due 12/12 11:59 PM), a Power BI Service report + dashboard shared with the class under the user's HCC account, PowerPoint slides.
+- Deliverables: one Canvas zip with the .pbix, the `report/` .pbip folder and the PowerPoint (submitted 12/8). The Service report + dashboard live in the user's My workspace; class sharing was skipped (free license, trial expired).
 - Report pages: Executive Summary (KPI cards + slicers), Where, When, Who, How Severe.
 - Required visuals: bar, point map, line, column, doughnut, decomposition tree, heat map (matrix), plus pie, histogram, scatter.
 
